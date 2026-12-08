@@ -1,0 +1,63 @@
+name: uart16550
+version: 0.1.0
+spec: '0.3'
+kind: ip
+lang: bsv
+identity:
+  slug: uart16550-xirang-bsv
+  display_name: NS16550A Compatible UART
+  summary: 16550A UART with DLAB divisor latch, TX/RX FIFOs, MCR loopback, IIR/LSR/IER, and optional RS-485 DE output.
+  category: serial
+  subcategories:
+  - uart
+  - ns16550
+  ip_family: uart16550
+  integration_profile:
+  - apb4-slave
+  maturity: simulated
+contract:
+  version: 1
+  ctrl:
+    shape: flat
+    aw: 8
+    dw: 32
+  irq:
+  - name: irq
+    kind: level
+params:
+  fifoDepth:
+    type: int
+    default: 16
+    range:
+    - 8
+    - 32
+    desc: Depth of TX and RX byte FIFOs
+features:
+  mode:
+    type: choice
+    values:
+    - standard
+    - rs485
+    default: standard
+    desc: Serial transceiver mode (standard or RS-485 auto direction enable)
+test:
+  extra:
+  - fifoDepth: 32
+    mode: rs485
+  - fifoDepth: 8
+    mode: standard
+emit:
+- kind: bsv
+  package: Uart16550
+  module: mkUart16550
+  config_type: Uart16550Cfg
+  interface: Uart16550Ifc
+  ctrl: regs
+  pins:
+  - name: pins
+    type: Uart16550Pins
+- kind: verilog-flat
+  bus: apb4
+deps:
+  hwcore: ^0.1
+  amba: ^0.1

@@ -1,0 +1,57 @@
+ip: uart16550
+contract: { aw: 8, dw: 32 }
+base: 0x10000000
+size: 0x100
+regs:
+  - name: thr
+    offset: 0x00
+    desc: Transmit holding register (when LCR.DLAB=0)
+    fields: [{ name: val, bits: "7:0", sw: w, hw: na, reset: 0 }]
+  - name: ier
+    offset: 0x04
+    desc: Interrupt enable register (bit0 ERBFI, bit1 ETBEI)
+    fields: [{ name: val, bits: "7:0", sw: rw, hw: r, reset: 0 }]
+  - name: iir
+    offset: 0x08
+    desc: Interrupt identification register (bit0 0=pending, bits 3:1 ID)
+    fields: [{ name: val, width: 32, sw: r, hw: w, volatile: true }]
+  - name: lcr
+    offset: 0x0C
+    desc: Line control register (bit7 DLAB)
+    fields: [{ name: val, bits: "7:0", sw: rw, hw: r, reset: 0 }]
+  - name: mcr
+    offset: 0x10
+    desc: Modem control register (bit4 LOOP internal loopback)
+    fields: [{ name: val, bits: "7:0", sw: rw, hw: r, reset: 0 }]
+  - name: lsr
+    offset: 0x14
+    desc: Line status register (bit0 DR, bit5 THRE, bit6 TEMT)
+    fields: [{ name: val, width: 32, sw: r, hw: w, volatile: true }]
+  - name: msr
+    offset: 0x18
+    desc: Modem status register
+    fields: [{ name: val, width: 32, sw: r, hw: w, volatile: true }]
+  - name: scr
+    offset: 0x1C
+    desc: Scratchpad register
+    fields: [{ name: val, bits: "7:0", sw: rw, hw: r, reset: 0 }]
+  - name: rbr
+    offset: 0x20
+    desc: Receiver buffer register readback
+    fields: [{ name: val, width: 32, sw: r, hw: w, volatile: true }]
+  - name: fcr
+    offset: 0x24
+    desc: FIFO control register (bit1 RCRST, bit2 XFRST)
+    fields: [{ name: val, bits: "7:0", sw: w, hw: na, reset: 0 }]
+  - name: arch_id
+    offset: 0xF4
+    desc: Architecture identifier
+    fields: [{ name: val, width: 32, sw: r, hw: w, volatile: true }]
+  - name: cap
+    offset: 0xF8
+    desc: Hardware capability mask
+    fields: [{ name: val, width: 32, sw: r, hw: w, volatile: true }]
+  - name: version
+    offset: 0xFC
+    desc: IP version identifier
+    fields: [{ name: val, width: 32, sw: r, hw: w, volatile: true }]
